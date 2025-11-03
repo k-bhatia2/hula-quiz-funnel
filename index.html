@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect Hoop | HulaHoops India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .question {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option-title {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .option-desc {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .checkbox-option:hover {
+            border-color: #667eea;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .checkbox-option.checked {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .recommendation {
+            display: none;
+            text-align: center;
+        }
+
+        .recommendation.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .rec-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .rec-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .rec-product {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .rec-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .rec-details h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .rec-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rec-details li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .rec-details li:last-child {
+            border-bottom: none;
+        }
+
+        .rec-details strong {
+            color: #333;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #28a745;
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f4ff;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Find Your Perfect Hoop</h1>
+            <p>Answer 3 quick questions to get your personalized recommendation</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Question 1: Experience Level -->
+            <div class="question active" id="q1">
+                <h2>Are you new to hooping?</h2>
+                <div class="options">
+                    <div class="option" data-value="beginner">
+                        <div class="option-title">🌟 Yes, I am a complete beginner</div>
+                        <div class="option-desc">I cannot do waist hooping yet</div>
+                    </div>
+                    <div class="option" data-value="advanced">
+                        <div class="option-title">💫 No, I can already waist hoop</div>
+                        <div class="option-desc">I want to learn advanced flow movements</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2: Age -->
+            <div class="question" id="q2">
+                <h2>What is your age?</h2>
+                <div class="input-group">
+                    <label for="ageInput">This helps us recommend the right hoop size</label>
+                    <input type="number" id="ageInput" min="5" max="100" placeholder="Enter your age">
+                </div>
+                <button class="btn" id="ageNext" disabled>Next Question</button>
+            </div>
+
+            <!-- Question 3: Height -->
+            <div class="question" id="q3">
+                <h2>What is your height?</h2>
+                <div class="input-group">
+                    <label for="heightSelect">Select your height range</label>
+                    <select id="heightSelect">
+                        <option value="">-- Choose your height --</option>
+                        <option value="below4">Below 4'0"</option>
+                        <option value="4-1to4-5">4'1" – 4'5"</option>
+                        <option value="4-6to4-9">4'6" – 4'9"</option>
+                        <option value="4-10to5-1">4'10" – 5'1"</option>
+                        <option value="5-2to5-4">5'2" – 5'4"</option>
+                        <option value="5-5to5-8">5'5" – 5'8"</option>
+                        <option value="above5-8">Above 5'8"</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-option" id="travelOption">
+                    <input type="checkbox" id="travelCheckbox">
+                    <label for="travelCheckbox" style="cursor: pointer; margin: 0;">
+                        <div class="option-title">✈️ I travel frequently with my hoop</div>
+                        <div class="option-desc">Get a segmented version for easy portability</div>
+                    </label>
+                </div>
+
+                <button class="btn" id="finalSubmit" disabled>Get My Recommendation</button>
+            </div>
+
+            <!-- Recommendation Screen -->
+            <div class="recommendation" id="recommendation">
+                <div class="rec-icon">🎉</div>
+                <div class="rec-title">Your Perfect Hoop Is:</div>
+                <div class="rec-product" id="recProduct"></div>
+                
+                <div class="rec-details">
+                    <h3>📏 Recommended Specifications:</h3>
+                    <ul id="recSpecs"></ul>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='https://hulahoopsindia.com'">
+                        🛒 Shop Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="location.reload()">
+                        🔄 Start Over
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            experience: '',
+            age: 0,
+            height: '',
+            travel: false,
+            currentQuestion: 1
+        };
+
+        const sizeChart = {
+            'below4': { ezee: null, standard: 28, polypro: 26 },
+            '4-1to4-5': { ezee: null, standard: 30, polypro: 26 },
+            '4-6to4-9': { ezee: null, standard: 32, polypro: 28 },
+            '4-10to5-1': { ezee: 36, standard: 34, polypro: 30 },
+            '5-2to5-4': { ezee: 38, standard: 36, polypro: 32 },
+            '5-5to5-8': { ezee: 40, standard: 38, polypro: 34 },
+            'above5-8': { ezee: 42, standard: 40, polypro: 36 }
+        };
+
+        // Question 1: Experience Level
+        document.querySelectorAll('#q1 .option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('#q1 .option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                state.experience = this.dataset.value;
+                
+                setTimeout(() => {
+                    nextQuestion(1);
+                }, 300);
+            });
+        });
+
+        // Question 2: Age
+        const ageInput = document.getElementById('ageInput');
+        const ageNext = document.getElementById('ageNext');
+
+        ageInput.addEventListener('input', function() {
+            if (this.value && this.value >= 5) {
+                ageNext.disabled = false;
+                state.age = parseInt(this.value);
+            } else {
+                ageNext.disabled = true;
+            }
+        });
+
+        ageNext.addEventListener('click', () => nextQuestion(2));
+
+        // Question 3: Height
+        const heightSelect = document.getElementById('heightSelect');
+        const finalSubmit = document.getElementById('finalSubmit');
+        const travelCheckbox = document.getElementById('travelCheckbox');
+        const travelOption = document.getElementById('travelOption');
+
+        heightSelect.addEventListener('change', function() {
+            if (this.value) {
+                finalSubmit.disabled = false;
+                state.height = this.value;
+            } else {
+                finalSubmit.disabled = true;
+            }
+        });
+
+        travelCheckbox.addEventListener('change', function() {
+            state.travel = this.checked;
+            if (this.checked) {
+                travelOption.classList.add('checked');
+            } else {
+                travelOption.classList.remove('checked');
+            }
+        });
+
+        travelOption.addEventListener('click', function(e) {
+            if (e.target !== travelCheckbox) {
+                travelCheckbox.checked = !travelCheckbox.checked;
+                state.travel = travelCheckbox.checked;
+                if (travelCheckbox.checked) {
+                    this.classList.add('checked');
+                } else {
+                    this.classList.remove('checked');
+                }
+            }
+        });
+
+        finalSubmit.addEventListener('click', showRecommendation);
+
+        function nextQuestion(current) {
+            document.getElementById(`q${current}`).classList.remove('active');
+            document.getElementById(`q${current + 1}`).classList.add('active');
+            state.currentQuestion = current + 1;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = (state.currentQuestion / 3) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showRecommendation() {
+            const rec = getRecommendation();
+            
+            document.getElementById('q3').classList.remove('active');
+            
+            const recProduct = document.getElementById('recProduct');
+            const recSpecs = document.getElementById('recSpecs');
+            
+            recProduct.textContent = rec.product;
+            
+            recSpecs.innerHTML = `
+                <li><strong>Hoop Type:</strong> ${rec.baseProduct}</li>
+                <li><strong>Recommended Size:</strong> ${rec.size}"</li>
+                <li><strong>Best For:</strong> ${rec.bestFor}</li>
+                ${rec.travel ? '<li><strong>Version:</strong> Segmented (Travel-Friendly)</li>' : ''}
+            `;
+            
+            document.getElementById('recommendation').classList.add('active');
+            updateProgress();
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function getRecommendation() {
+            const isKidTeen = state.age < 18;
+            const sizes = sizeChart[state.height];
+            let product, size, bestFor, baseProduct;
+
+            if (state.experience === 'beginner') {
+                if (isKidTeen) {
+                    baseProduct = 'Standard Hoop';
+                    product = state.travel ? 'Standard Segmented Hoop' : 'Standard Hoop';
+                    size = sizes.standard;
+                    bestFor = 'Beginners learning basic waist hooping';
+                } else {
+                    baseProduct = 'EZEE Hoop';
+                    product = state.travel ? 'EZEE Segmented Hoop' : 'EZEE Hoop';
+                    size = sizes.ezee;
+                    bestFor = 'Adult beginners - easier to learn with';
+                }
+            } else {
+                baseProduct = 'PolyPro Hoop';
+                product = state.travel ? 'PolyPro Segmented Hoop' : 'PolyPro Hoop';
+                size = sizes.polypro;
+                bestFor = 'Advanced flow movements and tricks';
+            }
+
+            return { product, size, bestFor, travel: state.travel, baseProduct };
+        }
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>
